@@ -8,6 +8,8 @@ a disposable sandbox over one persistent connection. When the sandbox crashes,
 the host reconnects to a rebuilt one and the turn continues — the agent never
 notices.
 
+> **This is an open-source implementation of the architecture Anthropic describes in [_Scaling Managed Agents: Decoupling the brain from the hands_](https://www.anthropic.com/engineering/managed-agents).** Anthropic virtualizes an agent into a **harness** (brain), a **sandbox** (hands), and a **session**, and warns against coupling them into one container — *"don't adopt a pet."* Their Managed Agents is a hosted, closed platform; `cc-sandbox-server` brings the same brain/hands split to any Claude Code-compatible runtime you self-host.
+
 This is the design most coding-agent sandboxes get wrong by putting the *whole
 agent* in the box. Here the brain stays out:
 
