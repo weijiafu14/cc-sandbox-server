@@ -6,6 +6,8 @@
 留在 host，只把*工具执行*经一条持久连接转发进一次性沙箱。沙箱崩溃时，host 重连到
 重建好的新沙箱，turn 继续——agent 全程无感。
 
+> **这是 Anthropic《[Scaling Managed Agents: Decoupling the brain from the hands](https://www.anthropic.com/engineering/managed-agents)》所述架构的开源实现。** Anthropic 把 agent 虚拟化为 **harness**（大脑）、**sandbox**（双手）、**session** 三个可独立替换的部分，并明确反对把它们耦合进同一个容器——*“别养宠物（don't adopt a pet）”*。他们的 Managed Agents 是闭源托管平台；`cc-sandbox-server` 把同样的「脑手分离」带给任何你可自托管的 Claude Code 兼容运行时。
+
 这正是大多数 coding-agent 沙箱方案做反的地方：它们把*整个 agent* 塞进盒子里。这里
 大脑留在盒子外：
 
